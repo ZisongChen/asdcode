@@ -2,6 +2,7 @@
 # coding: utf-8
 
 from pathlib import Path
+import os
 import importlib.util
 import re
 import warnings
@@ -16,7 +17,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 CODE_DIR = Path(__file__).resolve().parent
 DATA_DIR = CODE_DIR.parent
-SOURCE_DIR = Path(r"D:\shixi")
+SOURCE_DIR = Path(os.environ.get("ASD_DATA_DIR", DATA_DIR / "data")).expanduser()
 BASE_SCRIPT = CODE_DIR / "tune_raw_knn_leaf_meta_only_101_105.py"
 CASCADE_SCRIPT = CODE_DIR / "tune_xgb_meta_knn_xgbunion_raw_101_105.py"
 SUMMARY_IN = DATA_DIR / "xgb_meta_knn_xgbunion_raw_101_105_summary.csv"
@@ -48,7 +49,7 @@ def find_data_path():
         return preferred
     paths = [p for p in SOURCE_DIR.glob("filled3_*.xlsx") if "leaf" not in p.name.lower()]
     if not paths:
-        raise FileNotFoundError("No filled3_*.xlsx found under D:/shixi")
+        raise FileNotFoundError("No filled3_*.xlsx found under ASD_DATA_DIR")
     if len(paths) > 1:
         raise FileNotFoundError("Multiple filled3_*.xlsx files found and filled3_总表.xlsx is missing.")
     return paths[0]

@@ -2,6 +2,7 @@
 # coding: utf-8
 
 from pathlib import Path
+import os
 import importlib.util
 import pickle
 import warnings
@@ -21,7 +22,7 @@ warnings.filterwarnings("ignore")
 
 CODE_DIR = Path(__file__).resolve().parent
 DATA_DIR = CODE_DIR.parent
-SOURCE_DIR = Path(r"D:\shixi")
+SOURCE_DIR = Path(os.environ.get("ASD_DATA_DIR", DATA_DIR / "data")).expanduser()
 MODEL_DIR = DATA_DIR / "saved_models" / "xgb_meta_knn_xgbunion_raw_3class_cv5"
 OUT_DIR = MODEL_DIR / "final_interpretation"
 FIG_DIR = OUT_DIR / "figures"

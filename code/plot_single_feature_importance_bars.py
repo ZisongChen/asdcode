@@ -2,6 +2,7 @@
 # coding: utf-8
 
 from pathlib import Path
+import os
 import importlib.util
 import pickle
 import re
@@ -21,6 +22,7 @@ warnings.filterwarnings("ignore")
 
 CODE_DIR = Path(__file__).resolve().parent
 DATA_DIR = CODE_DIR.parent
+SOURCE_DIR = Path(os.environ.get("ASD_DATA_DIR", DATA_DIR / "data")).expanduser()
 MODEL_DIR = DATA_DIR / "saved_models" / "xgb_meta_knn_xgbunion_raw_3class_cv5"
 OUT_DIR = MODEL_DIR / "final_interpretation" / "figures" / "single_feature_importance"
 TABLE_DIR = MODEL_DIR / "final_interpretation"
@@ -34,7 +36,7 @@ BASE_SCRIPT = CODE_DIR / "tune_raw_knn_leaf_meta_only_101_105.py"
 CASCADE_SCRIPT = CODE_DIR / "tune_xgb_meta_knn_xgbunion_raw_101_105.py"
 BRANCH_PI_SCRIPT = CODE_DIR / "final_ensemble_permutation_importance_branches.py"
 MAPPING_PATH = DATA_DIR / "column_dict.txt"
-DATA_PATH = Path(r"D:\shixi\filled3_总表.xlsx")
+DATA_PATH = Path(os.environ.get("ASD_DATA_PATH", SOURCE_DIR / os.environ.get("ASD_DATA_FILE", "filled3_total_table.xlsx"))).expanduser()
 
 CLASS_ORDER = [0, 101, 105]
 LABELS = [101, 105]
@@ -167,9 +169,9 @@ def logit_softmax(score101, score105):
 def load_data(base):
     data_path = DATA_PATH
     if not data_path.exists():
-        candidates = [p for p in Path(r"D:\shixi").glob("filled3_*.xlsx") if "leaf" not in p.name.lower()]
+        candidates = [p for p in SOURCE_DIR.glob("filled3_*.xlsx") if "leaf" not in p.name.lower()]
         if not candidates:
-            raise FileNotFoundError("No filled3_*.xlsx found under D:/shixi")
+            raise FileNotFoundError("No filled3_*.xlsx found under ASD_DATA_DIR")
         data_path = candidates[0]
     df = pd.read_excel(data_path, engine="openpyxl")
     df.replace(88888888, np.nan, inplace=True)

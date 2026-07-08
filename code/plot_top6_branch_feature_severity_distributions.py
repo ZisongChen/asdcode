@@ -2,6 +2,7 @@
 # coding: utf-8
 
 from pathlib import Path
+import os
 import math
 import warnings
 
@@ -19,7 +20,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 CODE_DIR = Path(__file__).resolve().parent
 DATA_DIR = CODE_DIR.parent
-SOURCE_DIR = Path(r"D:\shixi")
+SOURCE_DIR = Path(os.environ.get("ASD_DATA_DIR", DATA_DIR / "data")).expanduser()
 MODEL_DIR = DATA_DIR / "saved_models" / "xgb_meta_knn_xgbunion_raw_3class_cv5"
 INTERP_DIR = MODEL_DIR / "final_interpretation"
 IMPORTANCE_CSV = INTERP_DIR / "final_ensemble_permutation_importance_branches.csv"
@@ -54,7 +55,7 @@ def find_data_path():
         return preferred
     paths = [p for p in SOURCE_DIR.glob("filled3_*.xlsx") if "leaf" not in p.name.lower()]
     if not paths:
-        raise FileNotFoundError("No filled3_*.xlsx found under D:/shixi")
+        raise FileNotFoundError("No filled3_*.xlsx found under ASD_DATA_DIR")
     if len(paths) > 1:
         raise FileNotFoundError("Multiple filled3_*.xlsx files found and filled3_总表.xlsx is missing.")
     return paths[0]

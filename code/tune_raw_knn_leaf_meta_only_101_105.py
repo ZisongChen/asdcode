@@ -2,6 +2,7 @@
 # coding: utf-8
 
 from pathlib import Path
+import os
 import warnings
 
 import numpy as np
@@ -19,9 +20,9 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 CODE_DIR = Path(__file__).resolve().parent
 DATA_DIR = CODE_DIR.parent
-SOURCE_DIR = Path(r"D:\shixi")
+SOURCE_DIR = Path(os.environ.get("ASD_DATA_DIR", DATA_DIR / "data")).expanduser()
 
-TARGET_COLUMN = "鏍囩"
+TARGET_COLUMN = os.environ.get("ASD_TARGET_COLUMN", "label")
 LABELS = [101, 105]
 N_SPLITS = 5
 RANDOM_STATE = 1234
@@ -79,7 +80,7 @@ XGB_PARAMS = {
 def find_data_path():
     paths = [p for p in SOURCE_DIR.glob("filled3_*.xlsx") if "leaf" not in p.name.lower()]
     if not paths:
-        raise FileNotFoundError("No filled3_*.xlsx found under D:/shixi")
+        raise FileNotFoundError("No filled3_*.xlsx found under ASD_DATA_DIR")
     return paths[0]
 
 

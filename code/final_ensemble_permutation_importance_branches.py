@@ -2,6 +2,7 @@
 # coding: utf-8
 
 from pathlib import Path
+import os
 import importlib.util
 import pickle
 import re
@@ -16,13 +17,14 @@ warnings.filterwarnings("ignore")
 
 CODE_DIR = Path(__file__).resolve().parent
 DATA_DIR = CODE_DIR.parent
+SOURCE_DIR = Path(os.environ.get("ASD_DATA_DIR", DATA_DIR / "data")).expanduser()
 MODEL_DIR = DATA_DIR / "saved_models" / "xgb_meta_knn_xgbunion_raw_3class_cv5"
 OUT_DIR = MODEL_DIR / "final_interpretation"
 OUT_IMPORTANCE = OUT_DIR / "final_ensemble_permutation_importance_branches.csv"
 OUT_TOP = OUT_DIR / "final_ensemble_permutation_importance_top_features.csv"
 OUT_REPORT = OUT_DIR / "final_ensemble_permutation_importance_report.txt"
 
-DATA_PATH = Path(r"D:\shixi\filled3_总表.xlsx")
+DATA_PATH = Path(os.environ.get("ASD_DATA_PATH", SOURCE_DIR / os.environ.get("ASD_DATA_FILE", "filled3_total_table.xlsx"))).expanduser()
 BASE_SCRIPT = CODE_DIR / "tune_raw_knn_leaf_meta_only_101_105.py"
 CASCADE_SCRIPT = CODE_DIR / "tune_xgb_meta_knn_xgbunion_raw_101_105.py"
 MAPPING_PATH = DATA_DIR / "column_dict.txt"
