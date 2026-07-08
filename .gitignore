@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+xgboost_env/
+
+# Data and sensitive files
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.pkl
+*.pickle
+*.joblib
+*.json
+*.npz
+*.npy
+
+# Generated outputs
+saved_models/
+figures/
+outputs/
+catboost_info/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.pptx
+*.docx
+*.odt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
