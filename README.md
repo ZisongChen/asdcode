@@ -71,8 +71,6 @@ uses 0.5; selected KNN and the corrected branch use the branch cutoff.
 - Each development fold F1-F4 is predicted from the other three. The final
   fit uses all 86 development rows for F5 (21 rows). Development means
   weight the four validation folds equally. No seed ensemble.
-  F5 results are exploratory because performance on F5 informed the selection
-  of feature panels, hyperparameters, both branches and the direct three-class XGB comparator.
 - [engine.py](engine.py) regenerates out-of-fold Meta inputs inside each
   training partition (three inner folds for development; four for the
   final fit; seed 1234 + branch label + outer fold). The 15 standardized
