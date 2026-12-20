@@ -1,0 +1,423 @@
+{
+  "branches": {
+    "101": {
+      "id": "2740",
+      "xgb": {
+        "objective": "binary:logistic",
+        "max_depth": 2,
+        "n_estimators": 3,
+        "learning_rate": 0.7,
+        "subsample": 0.8,
+        "colsample_bytree": 1,
+        "gamma": 0.5,
+        "min_child_weight": 4,
+        "reg_alpha": 1,
+        "reg_lambda": 0.5,
+        "scale_pos_weight": 3,
+        "max_delta_step": 2,
+        "random_state": 7,
+        "eval_metric": "logloss",
+        "verbosity": 0,
+        "n_jobs": 1
+      },
+      "feature_ids": [
+        5023,
+        2063,
+        3043,
+        4021,
+        5017
+      ],
+      "knn": {
+        "scaler": "standard",
+        "params": {
+          "n_neighbors": 3,
+          "metric": "euclidean",
+          "weights": "distance",
+          "algorithm": "brute",
+          "n_jobs": 1
+        }
+      },
+      "meta": {
+        "target": "gain_good",
+        "dimensions": 15,
+        "switch_threshold": 0.48,
+        "params": {
+          "C": 1,
+          "class_weight": null,
+          "random_state": 1234,
+          "max_iter": 2000,
+          "solver": "lbfgs"
+        }
+      },
+      "cutoff": 0.425
+    },
+    "105": {
+      "id": "B2255",
+      "xgb": {
+        "objective": "binary:logistic",
+        "max_depth": 2,
+        "n_estimators": 3,
+        "learning_rate": 0.65,
+        "subsample": 0.6,
+        "colsample_bytree": 0.3,
+        "gamma": 0,
+        "min_child_weight": 1,
+        "reg_alpha": 0,
+        "reg_lambda": 0.1,
+        "scale_pos_weight": 2,
+        "max_delta_step": 1,
+        "random_state": 2024,
+        "eval_metric": "logloss",
+        "verbosity": 0,
+        "n_jobs": 1
+      },
+      "feature_ids": [
+        3023,
+        5041,
+        3020,
+        5019,
+        3015,
+        4020,
+        5029
+      ],
+      "knn": {
+        "scaler": "standard",
+        "params": {
+          "n_neighbors": 2,
+          "metric": "manhattan",
+          "weights": "uniform",
+          "algorithm": "brute",
+          "n_jobs": 1
+        }
+      },
+      "meta": {
+        "target": "switch_good",
+        "dimensions": 15,
+        "switch_threshold": 0.14,
+        "params": {
+          "C": 0.05,
+          "class_weight": null,
+          "random_state": 1234,
+          "max_iter": 2000,
+          "solver": "lbfgs"
+        }
+      },
+      "cutoff": 0.659
+    }
+  },
+  "coverage_only": {
+    "101:981": {
+      "objective": "binary:logistic",
+      "max_depth": 2,
+      "n_estimators": 3,
+      "learning_rate": 0.7,
+      "subsample": 0.6,
+      "colsample_bytree": 0.2,
+      "gamma": 0.5,
+      "min_child_weight": 1,
+      "reg_alpha": 0.5,
+      "reg_lambda": 1,
+      "scale_pos_weight": 1.25,
+      "max_delta_step": 1,
+      "random_state": 7,
+      "eval_metric": "logloss",
+      "verbosity": 0,
+      "n_jobs": 1,
+      "sample_weight_mode": "none"
+    },
+    "105:165": {
+      "objective": "binary:logistic",
+      "max_depth": 2,
+      "n_estimators": 3,
+      "learning_rate": 0.4,
+      "subsample": 0.4,
+      "colsample_bytree": 0.1,
+      "gamma": 0.1,
+      "min_child_weight": 0.05,
+      "reg_alpha": 0,
+      "reg_lambda": 1,
+      "scale_pos_weight": 1.25,
+      "max_delta_step": 3,
+      "random_state": 2024,
+      "eval_metric": "logloss",
+      "verbosity": 0,
+      "n_jobs": 1,
+      "sample_weight_mode": "balanced"
+    },
+    "105:689": {
+      "objective": "binary:logistic",
+      "max_depth": 2,
+      "n_estimators": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.1,
+      "gamma": 0.5,
+      "min_child_weight": 0.1,
+      "reg_alpha": 0.1,
+      "reg_lambda": 3,
+      "scale_pos_weight": 1.25,
+      "max_delta_step": 2,
+      "random_state": 2024,
+      "eval_metric": "logloss",
+      "verbosity": 0,
+      "n_jobs": 1,
+      "sample_weight_mode": "none"
+    },
+    "105:865": {
+      "objective": "binary:logistic",
+      "max_depth": 2,
+      "n_estimators": 3,
+      "learning_rate": 0.4,
+      "subsample": 0.8,
+      "colsample_bytree": 0.3,
+      "gamma": 0.5,
+      "min_child_weight": 0.5,
+      "reg_alpha": 0,
+      "reg_lambda": 1,
+      "scale_pos_weight": 0.75,
+      "max_delta_step": 2,
+      "random_state": 2024,
+      "eval_metric": "logloss",
+      "verbosity": 0,
+      "n_jobs": 1,
+      "sample_weight_mode": "balanced"
+    }
+  },
+  "baselines": {
+    "101": {
+      "LR": {
+        "scaler": "robust",
+        "params": {
+          "max_iter": 5000,
+          "random_state": 1234,
+          "C": 0.00001584893192461114,
+          "class_weight": null
+        },
+        "cutoff": 0.286
+      },
+      "SVM": {
+        "scaler": "robust",
+        "params": {
+          "random_state": 1234,
+          "probability": true,
+          "C": 0.03162277660168379,
+          "kernel": "sigmoid",
+          "gamma": 0.01,
+          "class_weight": null
+        },
+        "cutoff": 0.195
+      },
+      "GNB": {
+        "scaler": "standard",
+        "params": {
+          "var_smoothing": 0.1
+        },
+        "cutoff": 0.5
+      },
+      "KNN_full": {
+        "scaler": "minmax",
+        "params": {
+          "algorithm": "brute",
+          "n_jobs": 1,
+          "n_neighbors": 11,
+          "metric": "chebyshev",
+          "weights": "distance"
+        },
+        "cutoff": 0.244
+      },
+      "RF": {
+        "scaler": "none",
+        "params": {
+          "random_state": 1234,
+          "n_jobs": 1,
+          "n_estimators": 50,
+          "max_depth": 5,
+          "min_samples_leaf": 2,
+          "max_features": 0.7,
+          "class_weight": "balanced"
+        },
+        "cutoff": 0.254
+      },
+      "MLP": {
+        "scaler": "quantile_uniform",
+        "params": {
+          "random_state": 1234,
+          "activation": "relu",
+          "solver": "lbfgs",
+          "max_iter": 10000,
+          "max_fun": 200000,
+          "hidden_layer_sizes": [
+            8
+          ],
+          "alpha": 30
+        },
+        "cutoff": 0.184
+      }
+    },
+    "105": {
+      "LR": {
+        "scaler": "quantile_uniform",
+        "params": {
+          "max_iter": 5000,
+          "random_state": 1234,
+          "C": 0.000630957344480193,
+          "class_weight": "balanced"
+        },
+        "cutoff": 0.493
+      },
+      "SVM": {
+        "scaler": "robust",
+        "params": {
+          "random_state": 1234,
+          "probability": true,
+          "C": 0.001,
+          "kernel": "poly",
+          "degree": 3,
+          "gamma": "scale",
+          "coef0": 1,
+          "class_weight": "balanced"
+        },
+        "cutoff": 0.501
+      },
+      "GNB": {
+        "scaler": "quantile_uniform",
+        "params": {
+          "var_smoothing": 4.958068241684655
+        },
+        "cutoff": 0.004
+      },
+      "KNN_full": {
+        "scaler": "quantile_uniform",
+        "params": {
+          "algorithm": "brute",
+          "n_jobs": 1,
+          "n_neighbors": 33,
+          "metric": "euclidean",
+          "weights": "distance"
+        },
+        "cutoff": 0.393
+      },
+      "RF": {
+        "scaler": "none",
+        "params": {
+          "random_state": 1234,
+          "n_jobs": 1,
+          "n_estimators": 200,
+          "max_depth": 2,
+          "min_samples_leaf": 8,
+          "max_features": 0.3,
+          "class_weight": "balanced"
+        },
+        "cutoff": 0.192
+      },
+      "MLP": {
+        "scaler": "robust",
+        "params": {
+          "random_state": 1234,
+          "activation": "tanh",
+          "solver": "lbfgs",
+          "max_iter": 10000,
+          "max_fun": 200000,
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "alpha": 100
+        },
+        "cutoff": 0.492
+      }
+    },
+    "threeclass": {
+      "LR": {
+        "scaler": "quantile_uniform",
+        "params": {
+          "max_iter": 5000,
+          "random_state": 1234,
+          "C": 0.001584893192461114,
+          "class_weight": null
+        },
+        "cutoff": null
+      },
+      "SVM": {
+        "scaler": "robust",
+        "params": {
+          "random_state": 1234,
+          "probability": true,
+          "C": 0.03162277660168379,
+          "kernel": "sigmoid",
+          "gamma": 1,
+          "class_weight": null
+        },
+        "cutoff": null
+      },
+      "GNB": {
+        "scaler": "quantile_uniform",
+        "params": {
+          "var_smoothing": 10
+        },
+        "cutoff": null
+      },
+      "KNN_full": {
+        "scaler": "standard",
+        "params": {
+          "algorithm": "brute",
+          "n_jobs": 1,
+          "n_neighbors": 21,
+          "metric": "euclidean",
+          "weights": "uniform"
+        },
+        "cutoff": null
+      },
+      "RF": {
+        "scaler": "none",
+        "params": {
+          "random_state": 1234,
+          "n_jobs": 1,
+          "n_estimators": 50,
+          "max_depth": 5,
+          "min_samples_leaf": 1,
+          "max_features": 0.7,
+          "class_weight": "balanced"
+        },
+        "cutoff": null
+      },
+      "MLP": {
+        "scaler": "quantile_uniform",
+        "params": {
+          "random_state": 1234,
+          "activation": "relu",
+          "solver": "lbfgs",
+          "max_iter": 10000,
+          "max_fun": 200000,
+          "hidden_layer_sizes": [
+            4
+          ],
+          "alpha": 1000
+        },
+        "cutoff": null
+      },
+      "XGB": {
+        "scaler": "native_missing",
+        "params": {
+          "objective": "multi:softprob",
+          "max_depth": 2,
+          "n_estimators": 1,
+          "learning_rate": 0.02,
+          "subsample": 1,
+          "colsample_bytree": 0.3,
+          "gamma": 0.1,
+          "min_child_weight": 1,
+          "reg_alpha": 1,
+          "reg_lambda": 0.05,
+          "max_delta_step": 1,
+          "random_state": 1234,
+          "eval_metric": "mlogloss",
+          "verbosity": 0,
+          "n_jobs": 1,
+          "num_class": 3
+        },
+        "cutoff": null
+      }
+    }
+  }
+}

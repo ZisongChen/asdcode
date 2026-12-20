@@ -18,6 +18,11 @@ xgboost_env/
 *.pickle
 *.joblib
 *.json
+!parameters.json
+data/
+*.parquet
+*.jsonl
+*.zip
 *.npz
 *.npy
 
