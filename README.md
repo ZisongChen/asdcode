@@ -4,11 +4,6 @@ This research code reproduces the **2740 mild / B2255 severe** experiment.
 It trains new models from an investigator-supplied matrix. No participant data,
 fitted models, private paths or individual predictions are distributed.
 
-**Exploratory analysis, not independent validation.** F5 was inspected during
-historical panel, parameter and model comparisons, including selection of these
-branches. Keeping F5 out of model fitting does not undo that selection.
-The four development folds were also used for tuning. Do not interpret the
-figures as prospective performance, clinical rules or a fair model ranking.
 This release replays fixed settings, not the original adaptive searches.
 
 ## Run
@@ -76,6 +71,8 @@ uses 0.5; selected KNN and the corrected branch use the branch cutoff.
 - Each development fold F1-F4 is predicted from the other three. The final
   fit uses all 86 development rows for F5 (21 rows). Development means
   weight the four validation folds equally. No seed ensemble.
+  F5 results are exploratory because performance on F5 informed the selection
+  of feature panels, hyperparameters, both branches and the direct three-class XGB comparator.
 - [engine.py](engine.py) regenerates out-of-fold Meta inputs inside each
   training partition (three inner folds for development; four for the
   final fit; seed 1234 + branch label + outer fold). The 15 standardized
@@ -92,7 +89,6 @@ uses 0.5; selected KNN and the corrected branch use the branch cutoff.
   [a, (1-a)(1-b), (1-a)b] in mild/moderate/severe order, not hard labels.
 - Full-input LR, SVM, RF, GNB, MLP and KNN use their development-selected
   configurations and binary cutoffs. Direct three-class models use argmax.
-  Direct three-class XGB is the historical F5-selected ROC comparator.
   Domain comparisons refit each branch XGB on one domain at a time.
   Use `--core` to omit domain and non-XGB baseline comparisons.
 - Outputs include folds.csv, summary.csv, predictions.csv and fixed branch
