@@ -43,6 +43,10 @@ The reference matrix has 107 rows and 315 model columns.
 
 ### Fixed parameters
 
+See the [conventional baseline tables](docs/baselines.md), their
+[LaTeX source](docs/baselines.tex) and the [XGBoost, selected KNN and
+Meta search spaces](docs/search-spaces.md) for the search ranges and budgets.
+
 [parameters.json](parameters.json) is the machine-readable source for both
 branches, all 19 additional baseline configurations and the four auxiliary
 coverage models. Estimator defaults inherited from the pinned packages

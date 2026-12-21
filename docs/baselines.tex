@@ -1,0 +1,79 @@
+% Include with \input{docs/baselines.tex}. Requires booktabs, tabularx.
+\begin{table}[htbp]
+\centering
+\caption{Hyperparameter search spaces and selected configurations for the six conventional machine-learning baselines.}
+\label{tab:app_baselines}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xccc@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Search space} & \textbf{Mild} & \textbf{Severe} & \textbf{Three-class} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Logistic regression (LR)}} \\
+$C$ & $10^{-5}$ to $10^3$ (41 log-spaced values)$^a$ & 0.00001585 & 0.000631 & 0.001585 \\
+Class weights & None, balanced & None & Balanced & None \\
+Penalty & L2 & L2 & L2 & L2 \\
+Transformation & Std, MM, Robust, QT & Robust & QT & QT \\
+Decision rule & 0 to 1 by 0.001 (binary) & 0.286 & 0.493 & Argmax \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Support vector machine (SVM)}} \\
+$C$ & $10^{-3}$ to $10^3$ (13 log-spaced values)$^a$ & 0.03162 & 0.001 & 0.03162 \\
+Kernel & Linear, RBF, sigmoid, polynomial & Sigmoid & Polynomial & Sigmoid \\
+$\gamma$ & \texttt{scale}, 0.001, 0.01, 0.1, 1$^b$ & 0.01 & \texttt{scale} & 1 \\
+Polynomial degree & 2, 3 & --- & 3 & --- \\
+\texttt{coef0} & 0 (sigmoid), 1 (polynomial) & 0 & 1 & 0 \\
+Class weights & None, balanced & None & Balanced & None \\
+Transformation & Std, MM, Robust, QT & Robust & Robust & Robust \\
+Decision rule & 0 to 1 by 0.001 (binary) & 0.195 & 0.501 & Argmax \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Random forest (RF)}} \\
+Number of trees & 50, 100, 200 & 50 & 200 & 50 \\
+Maximum depth & 2, 3, 5, 8, unrestricted & 5 & 2 & 5 \\
+Minimum leaf size & 1, 2, 3, 5, 8 & 2 & 8 & 1 \\
+\texttt{max\_features} & \texttt{sqrt}, 0.3, 0.7, 1.0 & 0.7 & 0.3 & 0.7 \\
+Class weights & None, balanced & Balanced & Balanced & Balanced \\
+Transformation & None & None & None & None \\
+Decision rule & 0 to 1 by 0.001 (binary) & 0.254 & 0.192 & Argmax \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Gaussian naive Bayes (GNB)}} \\
+Variance smoothing & $10^{-12}$ to $10^1$ (129 log-spaced values)$^a$ & 0.1 & 4.9581 & 10 \\
+Transformation & Std, MM, Robust, QT & Std & QT & QT \\
+Decision rule & 0 to 1 by 0.001 (binary) & 0.500 & 0.004 & Argmax \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Multilayer perceptron (MLP)}} \\
+Hidden layers & (4), (8), (12), (16), (24), (8, 4), (16, 8) & (8) & (16, 8) & (4) \\
+$\alpha$ & 0.1, 0.3, 1, 3, 10, 30, 100, 300, 1000 & 30 & 100 & 1000 \\
+Activation & tanh, ReLU & ReLU & tanh & ReLU \\
+Solver & lbfgs & lbfgs & lbfgs & lbfgs \\
+Transformation & Std, MM, Robust, QT & QT & Robust & QT \\
+Decision rule & 0 to 1 by 0.001 (binary) & 0.184 & 0.492 & Argmax \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Full-feature KNN}} \\
+Neighbors & 1--21, 25, 29, 33 & 11 & 33 & 21 \\
+Distance metric & Manhattan, Euclidean, Chebyshev & Chebyshev & Euclidean & Euclidean \\
+Weights & Uniform, inverse distance & Inverse distance & Inverse distance & Uniform \\
+Transformation & Std, MM, Robust, QT & MM & QT & Std \\
+Decision rule & 0 to 1 by 0.001 (binary) & 0.244 & 0.393 & Argmax \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\scriptsize\raggedright
+$^a$ Additional retained values: 0.03, 0.3 and 3 for LR and SVM;
+$10^{-9},10^{-7},10^{-5},10^{-3},10^{-2},10^{-1},1$ for GNB.
+$^b$ The listed $\gamma$ values apply to radial basis function (RBF) and sigmoid kernels;
+polynomial uses \texttt{scale}. Dashes indicate inapplicable parameters.
+None means no class weighting or scaling. For $k=1$, only uniform weights were considered.
+\par\smallskip
+\textit{Preprocessing.} Each training partition determines usable columns, medians for imputation
+and the transformation: standard (Std), min--max (MM), robust or uniform quantile (QT; 20 quantiles).
+\par\smallskip
+\textit{Selection.} Models were ranked by mean four-fold development AUC.
+Binary cutoffs maximize positive-class F1 on pooled out-of-fold scores.
+Direct three-class prediction uses the highest class probability.
+\par\smallskip
+\textit{Budget.} Each task included 256 attempts per model except KNN (384):
+1,664 per task and 4,992 overall, including nonconverged fits.
+\end{minipage}
+\end{table}
