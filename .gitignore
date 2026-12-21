@@ -13,6 +13,8 @@ xgboost_env/
 *.xlsx
 *.xls
 *.csv
+!examples/synthetic.csv
+!examples/synthetic_observations.csv
 *.tsv
 *.pkl
 *.pickle

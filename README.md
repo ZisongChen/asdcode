@@ -6,7 +6,30 @@ fitted models, private paths or individual predictions are distributed.
 
 This release replays fixed settings, not the original adaptive searches.
 
-## Run
+## Quick start with synthetic data
+
+The [training CSV](examples/synthetic.csv) and [observations CSV](examples/synthetic_observations.csv)
+are entirely synthetic and aligned by row. Values are arbitrary, not clinical
+measurements. These files test the software, not the study results.
+The demo uses only the 12 required predictor IDs, so full-input baselines
+also see only those 12 columns. Five equal folds of 11 rows give the largest
+baseline KNN exactly 33 training rows in each development round.
+
+From the repository root, using the versions in requirements.txt:
+
+```sh
+python -m pip install -r requirements.txt
+python run.py examples/synthetic.csv --out outputs/toy
+python roc.py --out outputs/toy
+python importance.py examples/synthetic.csv --out outputs/toy --repeats 10
+python observations.py examples/synthetic_observations.csv --out outputs/toy
+```
+
+The two CSVs are ready to use. To regenerate them from seed 1234, run
+`python examples/generate.py`. This overwrites only the two example CSVs.
+Blank cells are intentional. The smoke test uses 10 permutations for speed.
+
+## Run with study data
 
 Tested with Python 3.10.7. In an isolated environment, from this directory:
 
